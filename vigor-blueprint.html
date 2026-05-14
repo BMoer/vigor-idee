@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vigor Onboarding Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..100,0..1&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bone: #f3eee4;
+    --bone-deep: #e8e1d2;
+    --ink: #1a1916;
+    --ink-soft: #4a463e;
+    --mute: #8e887a;
+    --rule: #d4ccba;
+    --terra: #a64a2e;
+    --terra-soft: #c5613f;
+    --moss: #4a5d3c;
+    --navy: #243648;
+    --paper: #faf7f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+
+  /* HERO */
+  .hero {
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--terra);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 350;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 350;
+    color: var(--terra);
+    font-variation-settings: "SOFT" 80, "WONK" 1;
+  }
+  .hero .lede {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    max-width: 720px;
+    font-weight: 350;
+    margin-bottom: 56px;
+  }
+  .meta {
+    display: flex;
+    gap: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+    text-transform: uppercase;
+  }
+  .meta div span {
+    display: block;
+    color: var(--ink);
+    margin-top: 4px;
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  /* SECTION */
+  section { padding: 96px 0; border-bottom: 1px solid var(--rule); }
+
+  .section-head { margin-bottom: 64px; max-width: 780px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--mute);
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 350;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .section-head p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+
+  /* THESE-GRID */
+  .thesis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .thesis > div {
+    background: var(--paper);
+    padding: 36px 32px;
+  }
+  .thesis h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .thesis p { font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
+  .thesis .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  /* BLUEPRINT MAP */
+  .map {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 48px 40px;
+    overflow-x: auto;
+  }
+
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(180px, 1fr));
+    gap: 0;
+    min-width: 1000px;
+  }
+
+  .phase-head {
+    border-top: 2px solid var(--ink);
+    padding: 16px 18px 24px 0;
+    position: relative;
+  }
+  .phase-head::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
+  .phase-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--mute);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .phase-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .lane {
+    display: contents;
+  }
+  .lane-cell {
+    padding: 22px 18px 22px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    position: relative;
+  }
+  .lane-cell:first-child { padding-left: 0; }
+
+  .lane-label {
+    grid-column: 1 / -1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding: 36px 0 8px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 0;
+  }
+  .lane-label.customer { color: var(--terra); border-bottom-color: var(--terra); }
+  .lane-label.system { color: var(--navy); border-bottom-color: var(--navy); }
+  .lane-label.coach { color: var(--moss); border-bottom-color: var(--moss); }
+
+  .lane-cell.has-trigger::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    right: 14px;
+    width: 6px;
+    height: 6px;
+    background: var(--terra);
+    border-radius: 50%;
+  }
+
+  .legend {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--mute);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--terra);
+    border-radius: 50%;
+  }
+
+  /* TRIGGER */
+  .trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .trigger-grid > div {
+    background: var(--paper);
+    padding: 32px 32px;
+  }
+  .trigger-grid h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 14px;
+  }
+  .trigger-grid .rule {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 350;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .trigger-grid .effect {
+    font-size: 14px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+
+  /* ARCHITECTURE */
+  .arch {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .arch-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 28px 24px;
+    position: relative;
+  }
+  .arch-card .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 12px;
+  }
+  .arch-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .arch-card p { font-size: 14px; color: var(--ink-soft); }
+  .arch-card.new {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .arch-card.new .role { color: var(--terra-soft); }
+  .arch-card.new p { color: var(--bone); }
+
+  /* RISKS */
+  .risks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .risk h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .risk h4::before {
+    content: '×';
+    color: var(--terra);
+    margin-right: 10px;
+    font-weight: 500;
+  }
+  .risk p { font-size: 14.5px; color: var(--ink-soft); }
+
+  /* NEXT */
+  .next {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0;
+    border: none;
+  }
+  .next .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .next h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 350;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .next h2 em { font-style: italic; color: var(--terra-soft); }
+  .next p {
+    font-size: 16px;
+    color: var(--bone-deep);
+    margin-bottom: 20px;
+  }
+  .next .steps {
+    list-style: none;
+    counter-reset: step;
+  }
+  .next .steps li {
+    counter-increment: step;
+    padding: 18px 0;
+    border-top: 1px solid #2e2c27;
+    padding-left: 48px;
+    position: relative;
+    font-size: 15.5px;
+    color: var(--bone-deep);
+  }
+  .next .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--terra-soft);
+    letter-spacing: 0.1em;
+    top: 22px;
+  }
+  .next .steps li:last-child { border-bottom: 1px solid #2e2c27; }
+  .next .steps li strong { color: var(--paper); font-weight: 500; }
+
+  footer {
+    padding: 36px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--mute);
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 780px) {
+    .wrap { padding: 0 24px; }
+    .hero { padding: 64px 0 48px; }
+    .thesis, .trigger-grid, .arch, .risks { grid-template-columns: 1fr; }
+    .next .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .section-head h2 { font-size: 32px; }
+    .next h2 { font-size: 36px; }
+    .meta { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Konzept-Skizze · Vigor Fitness</div>
+    <h1>Vom Kursbucher<br/>zum <em>Mitglied</em>.</h1>
+    <p class="lede">Ein Onboarding-Blueprint, das Erstbesucher systematisch zu Langzeit-Mitgliedern macht - und Vigors zusätzliche Services (Ernährung, Mental) als logischen nächsten Schritt positioniert, statt als Add-On-Verkauf.</p>
+    <div class="meta">
+      <div>Für<span>Peter</span></div>
+      <div>Von<span>Ben Mörzinger</span></div>
+      <div>Status<span>Entwurf v0.1</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">01 - Ausgangspunkt</div>
+      <h2>Warum das jetzt Sinn macht</h2>
+      <p>Drei Beobachtungen, die zusammen den Case bilden. Keine davon ist neu - aber zusammen ergeben sie eine konkrete Lücke, die kein anderes Studio in der Form schließt.</p>
+    </div>
+    <div class="thesis">
+      <div>
+        <span class="tag">Was Vigor hat</span>
+        <h3>Drei Säulen unter einem Dach</h3>
+        <p>Sport, Ernährung, Mental. Die meisten Studios verkaufen Kurse. Vigor verkauft im Kern Veränderung - aber das wird im aktuellen Funnel erst spät sichtbar.</p>
+      </div>
+      <div>
+        <span class="tag">Was fehlt</span>
+        <h3>Strukturierter Erstkontakt</h3>
+        <p>Der Trainer hat oft keine Vorinfo wer neu kommt, was die Ziele sind, ob Vorerfahrung da ist. Personal-Training-Niveau ist im Kopf der Trainer da - aber nicht im Prozess.</p>
+      </div>
+      <div>
+        <span class="tag">Was bremst</span>
+        <h3>Aggregator-Kanal vs. Mitgliedschaft</h3>
+        <p>myclubs/Wellpass bringen Volumen, aber die Conversion in eine Vigor-Mitgliedschaft ist gering. Die Beziehung gehört dem Aggregator, nicht euch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">02 - Blueprint</div>
+      <h2>Der Pfad: Buchung bis Mitgliedschaft</h2>
+      <p>Fünf Phasen, drei Perspektiven. Jeder rote Punkt markiert einen Trigger - eine Stelle, an der das System aktiv etwas anstößt statt nur zu dokumentieren.</p>
+    </div>
+
+    <div class="map">
+      <div class="phases">
+        <div class="phase-head">
+          <div class="phase-time">Tag 0</div>
+          <div class="phase-title">Buchung</div>
+        </div>
+        <div class="phase-head">
+          <div class="phase-time">Tag -2 bis -1</div>
+          <div class="phase-title">Pre-Visit</div>
+        </div>
+        <div class="phase-head">
+          <div class="phase-time">Tag 1</div>
+          <div class="phase-title">Erstbesuch</div>
+        </div>
+        <div class="phase-head">
+          <div class="phase-time">Woche 1 - 4</div>
+          <div class="phase-title">Begleitete Phase</div>
+        </div>
+        <div class="phase-head">
+          <div class="phase-time">Woche 4</div>
+          <div class="phase-title">Check-in</div>
+        </div>
+
+        <div class="lane-label customer">Kunde · was er erlebt</div>
+
+        <div class="lane-cell">Bucht einen Kurs - direkt, via Eversports oder über Aggregator. Keine Hürde, keine Pflichtfelder.</div>
+        <div class="lane-cell has-trigger">Bekommt eine kurze, persönliche Mail von Vigor. Was ihn erwartet, was er mitbringen soll, Link zum 3-Min-Profil.</div>
+        <div class="lane-cell has-trigger">3-Min-Onboarding am Empfang via Tablet oder QR: Ziele, Erfahrung, Tagesform. Trainer kennt seinen Namen.</div>
+        <div class="lane-cell has-trigger">Empfehlungen für passende Kurse landen in der App. Bei Zielmatch: Schnupperangebot Ernährung oder Mental.</div>
+        <div class="lane-cell has-trigger">15-Min-Gespräch mit Christian. Ziele reviewen, Kurs korrigieren, nächste 8 Wochen planen.</div>
+
+        <div class="lane-label system">Vigor-System · was im Hintergrund läuft</div>
+
+        <div class="lane-cell">Buchung wird aus Eversports gezogen (API oder CSV-Sync). Neuer Kontakt im CRM angelegt.</div>
+        <div class="lane-cell">Trigger: ist das ein Erstbesuch? Wenn ja, automatisierte Pre-Visit-Mail mit Profil-Link wird verschickt.</div>
+        <div class="lane-cell">Onboarding-Antworten landen im Kundenprofil. Trigger-Engine prüft Ziel-Tags gegen Service-Katalog.</div>
+        <div class="lane-cell">Besuche werden aus Eversports geloggt. Frequenz, Kurstypen, Wochenrhythmus erkennbar. Auffälligkeiten (Frequenzabfall) als Flag.</div>
+        <div class="lane-cell">Christian bekommt vor dem Gespräch eine Übersicht: gebuchte Kurse, Frequenz, Ziel-Fortschritt, offene Trigger.</div>
+
+        <div class="lane-label coach">Trainer & Coaches · was sie sehen, was sie tun</div>
+
+        <div class="lane-cell">-</div>
+        <div class="lane-cell">Trainer der Klasse bekommt morgens eine Liste: heute neu, Namen, Ziele in einem Satz.</div>
+        <div class="lane-cell has-trigger">Begrüsst beim Namen. Weiss ob Anfänger oder erfahren. Notiert kurz nach der Stunde: was war auffällig.</div>
+        <div class="lane-cell">Trainer-Notizen fließen ins Profil. Ernährungs- und Mental-Coaches sehen wer für Schnupperangebot warm ist.</div>
+        <div class="lane-cell">Christian führt das Gespräch. Ergebnis fliesst zurück als Plan-Update.</div>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot"></span>Automatisierter Trigger / Aktion</span>
+        <span>Trainer-Touchpoint</span>
+        <span>Kunden-Touchpoint</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">03 - Trigger-Logik</div>
+      <h2>Regelbasiert, nicht Magie</h2>
+      <p>Es braucht kein Machine-Learning, um das hier zu betreiben. Klare Wenn-Dann-Regeln, von Christian und dem Team gepflegt. Beispiele:</p>
+    </div>
+
+    <div class="trigger-grid">
+      <div>
+        <h4>Trigger 01 - Ernährung</h4>
+        <div class="rule">Ziel = "Abnehmen" oder "Definition" UND Besuche ≥ 2x in Woche 1-2</div>
+        <div class="effect">→ Schnupper-Ernährungsberatung (30 Min) als Angebot in der App, ohne Verkaufsdruck. Mail-Template: "Du bist gut dabei. Lust auf einen Blick auf die andere Hälfte?"</div>
+      </div>
+      <div>
+        <h4>Trigger 02 - Mental</h4>
+        <div class="rule">Ziel-Tags enthalten "Stressabbau" oder "Schlaf" oder "Burnout-Risiko"</div>
+        <div class="effect">→ Mental-Coaching-Schnupperangebot. Wird nicht in der ersten Woche getriggert, sondern erst nach 2-3 Besuchen (Vertrauen bauen).</div>
+      </div>
+      <div>
+        <h4>Trigger 03 - Frequenz-Abfall</h4>
+        <div class="rule">Kein Besuch in 10 Tagen nach mindestens drei Besuchen vorher</div>
+        <div class="effect">→ Persönliche Nachricht von Christian oder zuständigem Trainer (nicht Massen-Mail). "Was ist los?" - das ist die Stelle, an der Mitgliedschaften gerettet werden.</div>
+      </div>
+      <div>
+        <h4>Trigger 04 - Conversion-Reife</h4>
+        <div class="rule">Aggregator-Kunde mit ≥ 6 Besuchen in 4 Wochen</div>
+        <div class="effect">→ Christian-Gespräch wird angeboten. Im Gespräch: ehrliches Mitgliedschafts-Angebot mit Rechnung gegen Aggregator-Kosten. Conversion-Moment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">04 - Architektur</div>
+      <h2>Was gebaut werden muss, was bleibt</h2>
+      <p>Eversports bleibt der Buchungs-Layer. Daneben entsteht ein schlankes System, das die Beziehung managt. Kein Replacement, sondern eine Schicht obendrauf.</p>
+    </div>
+
+    <div class="arch">
+      <div class="arch-card">
+        <div class="role">Bleibt</div>
+        <h4>Eversports</h4>
+        <p>Buchungen, Kurspläne, Aggregator-Anbindung. Datenquelle für Besuche und Kursinhalte.</p>
+      </div>
+      <div class="arch-card new">
+        <div class="role">Neu</div>
+        <h4>Vigor CRM</h4>
+        <p>Single Source of Truth für Kundenprofile, Ziele, Trigger-Status und Coach-Notes. Cloud, einfach.</p>
+      </div>
+      <div class="arch-card new">
+        <div class="role">Neu</div>
+        <h4>Onboarding-App</h4>
+        <p>Tablet am Empfang oder QR-Flow. 3 Minuten, mobile-first. Speist direkt ins CRM.</p>
+      </div>
+      <div class="arch-card new">
+        <div class="role">Neu</div>
+        <h4>Trainer-Brief</h4>
+        <p>Morgendliche Übersicht für Trainer: wer kommt heute, wer ist neu, was sind die Ziele. Mail oder einfache Web-View.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-num">05 - Was wir vorher klären</div>
+      <h2>Drei offene Fragen</h2>
+      <p>Punkte, die das Konzept entweder vereinfachen oder es entscheidend prägen. Sollten vor dem Bau geklärt sein.</p>
+    </div>
+
+    <div class="risks">
+      <div class="risk">
+        <h4>Volumen und Sizing</h4>
+        <p>Wie viele Erstbesucher pro Monat heute? Daraus ergibt sich, wie viel Christian-Zeit für Check-ins realistisch ist - und ob ein zweiter Head-Coach mittelfristig nötig wird.</p>
+      </div>
+      <div class="risk">
+        <h4>Aggregator-Daten-Zugriff</h4>
+        <p>Eversports lässt sich anbinden (API oder CSV-Export). Bei myclubs-Bookings: namentliche Zuordnung möglich? Wenn nicht, läuft das Onboarding über den Tablet-Touchpoint im Studio - was auch funktioniert.</p>
+      </div>
+      <div class="risk">
+        <h4>Pilot vs. Vollausbau</h4>
+        <p>Empfehlung: ein Pilot mit Tablet-Onboarding und manuell gepflegtem CRM für 4-6 Wochen, bevor automatisiert wird. Liefert echte Zahlen für die Investitionsentscheidung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <div>
+      <h2>Als <em>Denkanstoss</em>, nicht als Angebot.</h2>
+    </div>
+    <div>
+      <p>Das ist ein Vorschlag, kein Plan. Geschrieben weil mich das Thema nicht losgelassen hat, nicht weil ich daraus ein Projekt machen muss.</p>
+      <p style="margin-top: 24px;">Wenn etwas davon in die Richtung geht, in die ihr ohnehin denkt - nimm's als Input. Wenn du an einer Stelle Hilfe brauchst und keinen anderen Weg siehst, meld dich, dann finden wir eine Lösung.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display: flex; justify-content: space-between; width: 100%;">
+    <span>moerzinger.eu</span>
+    <span>Vigor Onboarding · Entwurf v0.1</span>
+  </div>
+</footer>
+
+</body>
+</html>
